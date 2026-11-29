@@ -216,7 +216,25 @@
   html {
     @apply font-sans;
   }
-  button, [role="button"] {
+  /* Hand cursor on everything clickable, from one rule instead of each component (Tailwind 4 dropped it on buttons).
+     :where() keeps it at zero specificity, so a component can still set its own cursor. */
+  :where(
+      button:not(:disabled),
+      [role="button"]:not([aria-disabled="true"]),
+      a[href],
+      summary,
+      label[for],
+      select:not(:disabled),
+      input[type="checkbox"]:not(:disabled),
+      input[type="radio"]:not(:disabled),
+      input[type="file"]:not(:disabled),
+      input[type="submit"]:not(:disabled),
+      input[type="button"]:not(:disabled),
+      input[type="reset"]:not(:disabled)
+    ) {
     cursor: pointer;
+  }
+  :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
   }
 }
